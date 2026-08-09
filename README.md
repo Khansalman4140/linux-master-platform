@@ -4,20 +4,30 @@ A single self-contained `index.html` — no build step, no framework, no depende
 Everything (HTML, CSS, JS, and all the data) lives in that one file. Open it by
 double-clicking and it works, even offline.
 
-The site has three tabs:
+The site has **four tabs**:
 
-1. **Commands** — 75 commands across 17 categories (navigation, permissions, users,
-   processes, services, networking, LVM, scripting, etc.), each with a summary, a
-   "use when" note, real example lines, and — where relevant — known alternative tools.
+1. **Commands** — 91 commands across 19 categories (navigation, permissions, users,
+   processes, services, networking, LVM, scripting, **text editors**, **filesystem
+   hierarchy**, etc.), each with a summary, a "use when" note, real example lines, and
+   — where relevant — known alternative tools.
+   - New: a **Text Editors** category (`nano`, `vim`/`vi` with core keybindings).
+   - New: a **Filesystem Hierarchy** category explaining `/`, `/bin` & `/sbin`, `/etc`,
+     `/home` & `/root`, `/var`, `/tmp`, `/usr`, `/opt`, `/lib`, `/proc` & `/sys`, `/dev`,
+     `/boot`, `/mnt` & `/media`, and `/srv` & `/run`.
 2. **Cross-Distro Map** — every command that *actually differs* by distro family
    (package managers, firewall front-ends, the sudo/admin group name, log paths),
    shown side-by-side across Debian/Ubuntu, RHEL/Fedora/CentOS, Arch, and openSUSE.
    This tab is generated automatically from the Commands data — you never edit it
    directly.
-3. **Scenarios & Interview Prep** — 18 scenario-based Q&A, filterable by level
-   (Basic / Intermediate / Advanced / Real-World Scenario), including step-by-step
-   troubleshooting checklists (slow server, full disk, service won't start, SSH
-   access issues).
+3. **Scenarios & Interview Prep** — 18 curated scenario-based Q&A, filterable by
+   level (Basic / Intermediate / Advanced / Real-World Scenario), including
+   step-by-step troubleshooting checklists (slow server, full disk, service won't
+   start, SSH access issues).
+4. **250 Practice Bank** — the full 250-question scenario/interview practice set,
+   auto-categorized into 14 topic areas (Process & Performance Monitoring, Logging,
+   Users & Groups, Backup & Restore, Package Management, Networking, SSH & Firewall,
+   Disk/Filesystem/LVM, System Info & Auditing, Virtualization, Kernel/Boot/Modules,
+   Scripting, Docker, Kubernetes). Filter by category pill or search across all 250.
 
 ---
 
@@ -54,12 +64,13 @@ dashboard again unless you want to.
 
 ## 2. Day-to-day: adding content
 
-Open `index.html` in any text editor and find one of two `<script type="application/json">`
+Open `index.html` in any text editor and find one of **three** `<script type="application/json">`
 blocks near the bottom of the `<body>`:
 
 - `id="commands-data"` — the command reference (also powers the Cross-Distro Map tab
   automatically)
-- `id="scenarios-data"` — the Q&A / scenarios tab
+- `id="scenarios-data"` — the curated 18-question Scenarios & Interview Prep tab
+- `id="practice-data"` — the full 250-question Practice Bank tab
 
 Edit the array, save, **preview by just reopening `index.html` in your browser**
 (no server needed — everything's inline), then ship it:
@@ -96,7 +107,8 @@ Copy an existing entry as a template:
 **Field notes:**
 - `id` — unique, lowercase-with-dashes. Just a key, not shown on the page.
 - `category` — reuse an existing category name to group under it, or introduce a new
-  string to create a new category automatically — nothing else needs updating.
+  string to create a new category automatically — nothing else needs updating. This
+  is how the **Text Editors** and **Filesystem Hierarchy** categories were added.
 - `universal: true` → fill `examples` (a list of one or more command lines) and leave
   `variants` empty. This is the right choice for the ~90% of commands that behave
   identically on every distro.
@@ -119,7 +131,7 @@ Copy an existing entry as a template:
 - `alternatives` — optional one-liner naming a competing tool (e.g. "ripgrep instead
   of grep"). Leave as `""` if there isn't a notable one.
 
-### 2.2 Adding a scenario / interview question
+### 2.2 Adding a scenario / interview question (curated tab)
 
 ```json
 {
@@ -139,6 +151,25 @@ Copy an existing entry as a template:
   capitalization and spacing exact).
 - `code` is optional — omit it (or leave `[]`) for a pure definition-style question
   with no commands attached.
+
+### 2.3 Adding a question to the 250 Practice Bank
+
+```json
+{
+  "id": "p251",
+  "category": "Networking",
+  "question": "How do you do X?",
+  "answer": "Plain-prose explanation of the approach.",
+  "code": [
+    "the actual command"
+  ]
+}
+```
+
+- `category` is **free text** — the Practice Bank tab builds its filter pills and
+  assigns each category a color automatically from whatever category strings appear
+  in the data, cycling through a 7-color palette. No other file needs updating.
+- `code` is optional, same as the Scenarios tab.
 
 ---
 
@@ -177,7 +208,9 @@ show up in the data.
 
 ## 5. A note on sources
 
-The command data and scenario Q&A were built from a combination of a general Linux
-reference compilation, a DevOps-focused study notebook, and standard documentation —
-cross-checked and reorganized into this site's format. If you spot an inaccuracy,
-just fix the relevant JSON entry and push; there's no build step to break.
+The command data and the curated 18-question scenario set were built from a general
+Linux reference compilation, a DevOps-focused study notebook, and standard
+documentation. The 250-question Practice Bank was parsed and auto-categorized from a
+DevOps Shack Linux scenario interview-prep PDF. If you spot an inaccuracy or a
+miscategorized question, just fix the relevant JSON entry and push; there's no build
+step to break.
